@@ -113,7 +113,7 @@ export default function EventCard({ event }: EventCardProps) {
 
         {/* Action Button */}
         <button
-          disabled={isPast || isFull}
+          disabled={isPast || !!isFull}
           className={`w-full py-2 px-4 rounded-lg text-sm font-medium transition-colors ${
             isPast
               ? "bg-gray-100 text-gray-400 cursor-not-allowed dark:bg-gray-700"

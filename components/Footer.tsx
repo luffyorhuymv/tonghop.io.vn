@@ -1,11 +1,19 @@
 import Link from "next/link";
 import { categories } from "@/data";
+import NewsletterForm from "./NewsletterForm";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
     <footer className="bg-gray-900 text-gray-300">
+      {/* Newsletter Section */}
+      <div className="border-b border-gray-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <NewsletterForm />
+        </div>
+      </div>
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Brand */}
@@ -45,7 +53,7 @@ export default function Footer() {
               {categories.map((cat) => (
                 <li key={cat.id}>
                   <Link
-                    href={`/category/${cat.slug}`}
+                    href={`/category/${cat.slug}/`}
                     className="text-sm text-gray-400 hover:text-white transition-colors"
                   >
                     {cat.name}
@@ -60,13 +68,18 @@ export default function Footer() {
             <h3 className="text-white font-semibold mb-4">Liên kết nhanh</h3>
             <ul className="space-y-2">
               <li>
-                <Link href="/resources" className="text-sm text-gray-400 hover:text-white transition-colors">
+                <Link href="/resources/" className="text-sm text-gray-400 hover:text-white transition-colors">
                   Tài nguyên
                 </Link>
               </li>
               <li>
-                <Link href="/events" className="text-sm text-gray-400 hover:text-white transition-colors">
+                <Link href="/events/" className="text-sm text-gray-400 hover:text-white transition-colors">
                   Sự kiện
+                </Link>
+              </li>
+              <li>
+                <Link href="/feed.xml" className="text-sm text-gray-400 hover:text-white transition-colors">
+                  RSS Feed
                 </Link>
               </li>
               <li>
@@ -79,40 +92,39 @@ export default function Footer() {
                   Liên hệ
                 </a>
               </li>
+            </ul>
+          </div>
+
+          {/* Legal */}
+          <div>
+            <h3 className="text-white font-semibold mb-4">Pháp lý</h3>
+            <ul className="space-y-2">
               <li>
                 <a href="#" className="text-sm text-gray-400 hover:text-white transition-colors">
                   Điều khoản sử dụng
                 </a>
               </li>
+              <li>
+                <a href="#" className="text-sm text-gray-400 hover:text-white transition-colors">
+                  Chính sách bảo mật
+                </a>
+              </li>
+              <li>
+                <a href="#" className="text-sm text-gray-400 hover:text-white transition-colors">
+                  Cookie Policy
+                </a>
+              </li>
             </ul>
-          </div>
-
-          {/* Newsletter */}
-          <div>
-            <h3 className="text-white font-semibold mb-4">Đăng ký nhận tin</h3>
-            <p className="text-sm text-gray-400 mb-4">
-              Nhận những bài viết và tài nguyên mới nhất qua email.
-            </p>
-            <form className="flex">
-              <input
-                type="email"
-                placeholder="Email của bạn"
-                className="flex-1 px-4 py-2 bg-gray-800 text-white text-sm rounded-l-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
-              />
-              <button
-                type="submit"
-                className="px-4 py-2 bg-primary-600 text-white text-sm font-medium rounded-r-lg hover:bg-primary-700 transition-colors"
-              >
-                Đăng ký
-              </button>
-            </form>
           </div>
         </div>
 
         {/* Bottom */}
-        <div className="mt-12 pt-8 border-t border-gray-800 text-center">
+        <div className="mt-12 pt-8 border-t border-gray-800 flex flex-col sm:flex-row items-center justify-between">
           <p className="text-sm text-gray-500">
             © {currentYear} MultiHub. All rights reserved.
+          </p>
+          <p className="text-sm text-gray-500 mt-2 sm:mt-0">
+            Made with ❤️ in Vietnam
           </p>
         </div>
       </div>

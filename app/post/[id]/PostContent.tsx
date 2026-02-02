@@ -2,8 +2,13 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, Clock, Eye, Heart, Share2, Bookmark, Facebook, Twitter, Linkedin } from "lucide-react";
+import { ArrowLeft, Clock, Eye } from "lucide-react";
 import PostCard from "@/components/PostCard";
+import CommentSection from "@/components/CommentSection";
+import LikeButton from "@/components/LikeButton";
+import BookmarkButton from "@/components/BookmarkButton";
+import ShareButtons from "@/components/ShareButtons";
+import ViewTracker from "@/components/ViewTracker";
 import { Post } from "@/types";
 import { formatDate, formatNumber } from "@/lib/utils";
 
@@ -15,28 +20,36 @@ interface PostContentProps {
 export default function PostContent({ post, relatedPosts }: PostContentProps) {
   return (
     <article className="min-h-screen bg-gray-50 dark:bg-gray-950">
+      <ViewTracker postId={post.id} />
+
       {/* Breadcrumb & Back */}
       <div className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex items-center space-x-2 text-sm">
-            <Link
-              href="/"
-              className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
-            >
-              Trang chủ
-            </Link>
-            <span className="text-gray-400">/</span>
-            <Link
-              href={`/category/${post.category.slug}`}
-              className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
-            >
-              {post.category.name}
-            </Link>
-            <span className="text-gray-400">/</span>
-            <span className="text-gray-900 dark:text-gray-100 truncate max-w-xs">
-              {post.title}
-            </span>
-          </div>
+          <nav aria-label="Breadcrumb">
+            <ol className="flex items-center space-x-2 text-sm">
+              <li>
+                <Link
+                  href="/"
+                  className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
+                >
+                  Trang chủ
+                </Link>
+              </li>
+              <li className="text-gray-400">/</li>
+              <li>
+                <Link
+                  href={`/category/${post.category.slug}/`}
+                  className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
+                >
+                  {post.category.name}
+                </Link>
+              </li>
+              <li className="text-gray-400">/</li>
+              <li className="text-gray-900 dark:text-gray-100 truncate max-w-xs" aria-current="page">
+                {post.title}
+              </li>
+            </ol>
+          </nav>
         </div>
       </div>
 
@@ -48,6 +61,7 @@ export default function PostContent({ post, relatedPosts }: PostContentProps) {
           fill
           className="object-cover"
           priority
+          sizes="100vw"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
         <div className="absolute bottom-0 left-0 right-0 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
@@ -88,7 +102,7 @@ export default function PostContent({ post, relatedPosts }: PostContentProps) {
                 </div>
               </div>
               <div className="flex items-center space-x-4 text-sm text-gray-500 dark:text-gray-400">
-                <span>{formatDate(post.publishedAt)}</span>
+                <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
                 <span>•</span>
                 <span className="flex items-center">
                   <Clock className="w-4 h-4 mr-1" />
@@ -117,7 +131,13 @@ export default function PostContent({ post, relatedPosts }: PostContentProps) {
                 prose-pre:bg-gray-900 prose-pre:text-gray-100
                 prose-img:rounded-xl prose-img:shadow-lg
                 prose-hr:border-gray-200 dark:prose-hr:border-gray-700"
-              dangerouslySetInnerHTML={{ __html: post.content.replace(/\n/g, "<br/>").replace(/## (.*)/g, "<h2>$1</h2>").replace(/### (.*)/g, "<h3>$1</h3>").replace(/- \*\*(.*?)\*\*: (.*)/g, "<li><strong>$1:</strong> $2</li>").replace(/- (.*)/g, "<li>$1</li>").replace(/>(.*)</g, "<blockquote>$1</blockquote>").replace(/\*\*(.*)\*\*/g, "<strong>$1</strong>").replace(/---/g, "<hr/>") }}
+              dangerouslySetInnerHTML={{
+                __html: post.content
+                  .replace(/\n/g, "<br/>")
+                  .replace(/## (.*)/g, "<h2>$1</h2>")
+                  .replace(/### (.*)/g, "<h3>$1</h3>")
+                  .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+              }}
             />
 
             {/* Tags */}
@@ -136,35 +156,15 @@ export default function PostContent({ post, relatedPosts }: PostContentProps) {
 
             {/* Actions */}
             <div className="mt-8 flex flex-wrap items-center justify-between gap-4 pt-8 border-t border-gray-100 dark:border-gray-700">
-              <div className="flex items-center space-x-6">
-                <button className="flex items-center space-x-2 text-gray-500 hover:text-red-500 transition-colors">
-                  <Heart className="w-5 h-5" />
-                  <span>{formatNumber(post.likes)}</span>
-                </button>
-                <button className="flex items-center space-x-2 text-gray-500 hover:text-primary-500 transition-colors">
-                  <Eye className="w-5 h-5" />
-                  <span>{formatNumber(post.views)}</span>
-                </button>
-                <button className="flex items-center space-x-2 text-gray-500 hover:text-primary-500 transition-colors">
-                  <Bookmark className="w-5 h-5" />
-                  <span className="hidden sm:inline">Lưu</span>
-                </button>
+              <div className="flex items-center space-x-4">
+                <LikeButton postId={post.id} initialLikes={post.likes} />
+                <BookmarkButton postId={post.id} />
               </div>
-              <div className="flex items-center space-x-2">
-                <span className="text-sm text-gray-500 mr-2">Chia sẻ:</span>
-                <button className="p-2 rounded-full bg-blue-600 text-white hover:bg-blue-700 transition-colors">
-                  <Facebook className="w-4 h-4" />
-                </button>
-                <button className="p-2 rounded-full bg-sky-500 text-white hover:bg-sky-600 transition-colors">
-                  <Twitter className="w-4 h-4" />
-                </button>
-                <button className="p-2 rounded-full bg-blue-700 text-white hover:bg-blue-800 transition-colors">
-                  <Linkedin className="w-4 h-4" />
-                </button>
-                <button className="p-2 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors">
-                  <Share2 className="w-4 h-4" />
-                </button>
-              </div>
+              <ShareButtons 
+                url={`/post/${post.slug}/`}
+                title={post.title}
+                description={post.excerpt}
+              />
             </div>
           </div>
         </div>
@@ -195,6 +195,11 @@ export default function PostContent({ post, relatedPosts }: PostContentProps) {
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Comments */}
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
+        <CommentSection postId={post.id} />
       </div>
 
       {/* Related Posts */}
