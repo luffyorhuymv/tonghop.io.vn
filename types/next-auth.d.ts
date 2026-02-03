@@ -7,17 +7,17 @@ declare module 'next-auth' {
       email: string
       name: string
       image?: string
-      role: 'USER' | 'ADMIN'
+      role: string
     }
   }
 
   interface User {
-    role?: 'USER' | 'ADMIN'
+    role?: string
   }
 }
 
 declare module 'next-auth/jwt' {
   interface JWT {
-    role?: 'USER' | 'ADMIN'
+    role?: string
   }
 }

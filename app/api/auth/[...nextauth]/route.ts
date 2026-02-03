@@ -1,10 +1,10 @@
 import NextAuth from 'next-auth'
-import { PrismaAdapter } from '@auth/prisma-adapter'
+import { PrismaAdapter } from '@next-auth/prisma-adapter'
 import CredentialsProvider from 'next-auth/providers/credentials'
 import GoogleProvider from 'next-auth/providers/google'
 import GithubProvider from 'next-auth/providers/github'
 import { prisma } from '@/lib/prisma'
-import { verifyPassword } from '@/lib/auth'
+import bcrypt from 'bcryptjs'
 
 const handler = NextAuth({
   adapter: PrismaAdapter(prisma) as any,
@@ -36,7 +36,7 @@ const handler = NextAuth({
           return null
         }
 
-        const isValid = await verifyPassword(credentials.password, user.password)
+        const isValid = await bcrypt.compare(credentials.password, user.password)
 
         if (!isValid) {
           return null

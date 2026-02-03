@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { hashPassword } from '@/lib/auth'
+
 
 export default function SignUp() {
   const [name, setName] = useState('')
@@ -27,15 +27,13 @@ export default function SignUp() {
     }
 
     try {
-      const hashedPassword = await hashPassword(password)
-      
       const res = await fetch('/api/auth/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name,
           email,
-          password: hashedPassword,
+          password,
         }),
       })
 
